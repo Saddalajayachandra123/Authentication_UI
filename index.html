@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Auth UI - Premium Experience</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="theme-toggle" id="themeToggle">
+        <div class="toggle-track">
+            <i class="fas fa-sun sun-icon"></i>
+            <i class="fas fa-moon moon-icon"></i>
+            <div class="toggle-thumb"></div>
+        </div>
+    </div>
+
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="main-container" id="mainContainer">
+        <!-- Authentication Container -->
+        <div class="auth-container" id="authContainer">
+            <div class="auth-card">
+                <div class="card-3d-wrapper">
+                    <!-- Login Panel -->
+                    <div class="card-face front active" data-form="login">
+                        <div class="form-content">
+                            <div class="brand-logo">
+                                <div class="logo-circle">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <h1>Elite<span>Auth</span></h1>
+                            </div>
+                            
+                            <div class="form-header">
+                                <h2>Welcome Back</h2>
+                                <p>Sign in to continue your journey</p>
+                            </div>
+
+                            <div class="social-grid">
+                                <button class="social-btn google" data-provider="google">
+                                    <i class="fab fa-google"></i>
+                                    <span>Google</span>
+                                </button>
+                                <button class="social-btn github" data-provider="github">
+                                    <i class="fab fa-github"></i>
+                                    <span>GitHub</span>
+                                </button>
+                                <button class="social-btn apple" data-provider="apple">
+                                    <i class="fab fa-apple"></i>
+                                    <span>Apple</span>
+                                </button>
+                            </div>
+
+                            <div class="divider"><span>or continue with email</span></div>
+
+                            <form id="loginForm" class="auth-form">
+                                <div class="input-group">
+                                    <div class="input-container">
+                                        <i class="fas fa-envelope"></i>
+                                        <input type="email" id="loginEmail" required autocomplete="email">
+                                        <label>Email Address</label>
+                                        <div class="input-border"></div>
+                                    </div>
+                                    <span class="error-msg"></span>
+                                </div>
+
+                                <div class="input-group">
+                                    <div class="input-container">
+                                        <i class="fas fa-lock"></i>
+                                        <input type="password" id="loginPassword" required autocomplete="current-password">
+                                        <label>Password</label>
+                                        <button type="button" class="toggle-password">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <div class="input-border"></div>
+                                    </div>
+                                    <span class="error-msg"></span>
+                                </div>
+
+                                <div class="form-options">
+                                    <label class="custom-checkbox">
+                                        <input type="checkbox" id="rememberMe">
+                                        <span class="checkbox-box">
+                                            <i class="fas fa-check"></i>
+                                        </span>
+                                        <span class="checkbox-label">Remember me</span>
+                                    </label>
+                                    <a href="#" class="link-btn" data-target="forgot">Forgot Password?</a>
+                                </div>
+
+                                <button type="submit" class="submit-btn">
+                                    <span class="btn-content">Sign In</span>
+                                    <span class="btn-loader"></span>
+                                    <div class="btn-shine"></div>
+                                </button>
+
+                                <p class="form-switch">
+                                    Don't have an account? 
+                                    <a href="#" data-target="signup">Create Account</a>
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Signup Panel -->
+                    <div class="card-face back" data-form="signup">
+                        <div class="form-content">
+                            <div class="brand-logo">
+                                <div class="logo-circle">
+                                    <i class="fas fa-rocket"></i>
+                                </div>
+                                <h1>Join<span>Elite</span></h1>
+                            </div>
+                            
+                            <div class="form-header">
+                                <h2>Create Account</h2>
+                                <p>Start your premium experience today</p>
+                            </div>
+
+                            <div class="social-grid">
+                                <button class="social-btn google" data-provider="google">
+                                    <i class="fab fa-google"></i>
+                                </button>
+                                <button class="social-btn github" data-provider="github">
+                                    <i class="fab fa-github"></i>
+                                </button>
+                                <button class="social-btn apple" data-provider="apple">
+                                    <i class="fab fa-apple"></i>
+                                </button>
+                            </div>
+
+                            <div class="divider"><span>or sign up with email</span></div>
+
+                            <form id="signupForm" class="auth-form">
+                                <div class="input-row">
+                                    <div class="input-group">
+                                        <div class="input-container">
+                                            <i class="fas fa-user"></i>
+                                            <input type="text" id="firstName" required>
+                                            <label>First Name</label>
+                                            <div class="input-border"></div>
+                                        </div>
+                                        <span class="error-msg"></span>
+                                    </div>
+                                    <div class="input-group">
+                                        <div class="input-container">
+                                            <i class="fas fa-user"></i>
+                                            <input type="text" id="lastName" required>
+                                            <label>Last Name</label>
+                                            <div class="input-border"></div>
+                                        </div>
+                                        <span class="error-msg"></span>
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <div class="input-container">
+                                        <i class="fas fa-envelope"></i>
+                                        <input type="email" id="signupEmail" required>
+                                        <label>Email Address</label>
+                                        <div class="input-border"></div>
+                                    </div>
+                                    <span class="error-msg"></span>
+                                </div>
+
+                                <div class="input-group">
+                                    <div class="input-container">
+                                        <i class="fas fa-lock"></i>
+                                        <input type="password" id="signupPassword" required>
+                                        <label>Password</label>
+                                        <button type="button" class="toggle-password">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <div class="input-border"></div>
+                                    </div>
+                                    <div class="strength-meter">
+                                        <div class="strength-bars">
+                                            <div class="bar"></div>
+                                            <div class="bar"></div>
+                                            <div class="bar"></div>
+                                            <div class="bar"></div>
+                                        </div>
+                                        <span class="strength-text">Password Strength</span>
+                                    </div>
+                                    <span class="error-msg"></span>
+                                </div>
+
+                                <div class="input-group">
+                                    <div class="input-container">
+                                        <i class="fas fa-lock"></i>
+                                        <input type="password" id="confirmPassword" required>
+                                        <label>Confirm Password</label>
+                                        <button type="button" class="toggle-password">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <div class="input-border"></div>
+                                    </div>
+                                    <span class="error-msg"></span>
+                                </div>
+
+                                <label class="custom-checkbox">
+                                    <input type="checkbox" id="agreeTerms" required>
+                                    <span class="checkbox-box">
+                                        <i class="fas fa-check"></i>
+                                    </span>
+                                    <span class="checkbox-label">I agree to <a href="#">Terms</a> & <a href="#">Privacy</a></span>
+                                </label>
+
+                                <button type="submit" class="submit-btn">
+                                    <span class="btn-content">Create Account</span>
+                                    <span class="btn-loader"></span>
+                                    <div class="btn-shine"></div>
+                                </button>
+
+                                <p class="form-switch">
+                                    Already have an account? 
+                                    <a href="#" data-target="login">Sign In</a>
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Forgot Password Panel -->
+                    <div class="card-face forgot" data-form="forgot">
+                        <div class="form-content">
+                            <div class="icon-header">
+                                <div class="icon-circle">
+                                    <i class="fas fa-key"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="form-header">
+                                <h2>Reset Password</h2>
+                                <p>Enter your email to receive reset instructions</p>
+                            </div>
+
+                            <form id="forgotForm" class="auth-form">
+                                <div class="input-group">
+                                    <div class="input-container">
+                                        <i class="fas fa-envelope"></i>
+                                        <input type="email" id="forgotEmail" required>
+                                        <label>Email Address</label>
+                                        <div class="input-border"></div>
+                                    </div>
+                                    <span class="error-msg"></span>
+                                </div>
+
+                                <button type="submit" class="submit-btn">
+                                    <span class="btn-content">Send Reset Link</span>
+                                    <span class="btn-loader"></span>
+                                    <div class="btn-shine"></div>
+                                </button>
+
+                                <p class="form-switch">
+                                    <a href="#" data-target="login">← Back to Sign In</a>
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Reset Password Panel -->
+                    <div class="card-face reset" data-form="reset">
+                        <div class="form-content">
+                            <div class="icon-header">
+                                <div class="icon-circle">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="form-header">
+                                <h2>New Password</h2>
+                                <p>Create a strong password for your account</p>
+                            </div>
+
+                            <form id="resetForm" class="auth-form">
+                                <div class="input-group">
+                                    <div class="input-container">
+                                        <i class="fas fa-lock"></i>
+                                        <input type="password" id="newPassword" required>
+                                        <label>New Password</label>
+                                        <button type="button" class="toggle-password">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <div class="input-border"></div>
+                                    </div>
+                                    <div class="strength-meter">
+                                        <div class="strength-bars">
+                                            <div class="bar"></div>
+                                            <div class="bar"></div>
+                                            <div class="bar"></div>
+                                            <div class="bar"></div>
+                                        </div>
+                                        <span class="strength-text">Password Strength</span>
+                                    </div>
+                                    <span class="error-msg"></span>
+                                </div>
+
+                                <div class="input-group">
+                                    <div class="input-container">
+                                        <i class="fas fa-lock"></i>
+                                        <input type="password" id="confirmNewPassword" required>
+                                        <label>Confirm Password</label>
+                                        <button type="button" class="toggle-password">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <div class="input-border"></div>
+                                    </div>
+                                    <span class="error-msg"></span>
+                                </div>
+
+                                <button type="submit" class="submit-btn">
+                                    <span class="btn-content">Update Password</span>
+                                    <span class="btn-loader"></span>
+                                    <div class="btn-shine"></div>
+                                </button>
+
+                                <p class="form-switch">
+                                    <a href="#" data-target="login">← Back to Sign In</a>
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Container -->
+        <div class="dashboard-container" id="dashboardContainer">
+            <div class="dashboard-card">
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+                
+                <div class="success-animation">
+                    <div class="checkmark-circle">
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+
+                <div class="welcome-content">
+                    <h1>Welcome Back, <span id="userName">User</span>!</h1>
+                    <p>You've successfully signed in to your account</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>24</h3>
+                            <p>Day Streak</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>156</h3>
+                            <p>Achievements</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>4.9</h3>
+                            <p>Rating</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="action-btn primary">
+                        <i class="fas fa-rocket"></i>
+                        <span>Get Started</span>
+                    </button>
+                    <button class="action-btn secondary">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
